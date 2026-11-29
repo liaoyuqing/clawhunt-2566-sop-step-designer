@@ -24,7 +24,7 @@ export function createField(type: FieldTypeId, index: number): FormField {
     options: defaultOptionsFor(type),
   };
   if (type === "attachment" || type === "member") base.maxItems = type === "attachment" ? 5 : 3;
-  if (type === "amount") {
+  if (type === "number") {
     base.min = 0;
     base.max = 100000000;
   }

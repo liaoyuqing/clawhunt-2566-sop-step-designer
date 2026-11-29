@@ -280,11 +280,12 @@ export function exampleValue(field: FormField): unknown {
     case "text":
     case "textarea":
     case "date":
-    case "datetime":
       return "";
     case "number":
+    case "rating":
       return 0;
-    case "radio": {
+    case "radio":
+    case "dropdown": {
       const source = field.options;
       const items = source && source.kind === "static" ? source.items : [];
       return items[0]?.value ?? "";

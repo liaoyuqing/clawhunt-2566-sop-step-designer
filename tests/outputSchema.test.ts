@@ -40,7 +40,7 @@ describe("AC3 output_schema 与期望快照一致", () => {
 
   it("required 按字段顺序排列，只含必填字段", () => {
     const schema = buildOutputSchema(FIELDS, { title: "活动复盘输出表单" });
-    expect(schema.required).toEqual(["summary_title", "summary_detail", "attendee_count", "quality_level", "cost_total"]);
+    expect(schema.required).toEqual(["summary_title", "summary_detail", "attendee_count", "quality_level", "priority_level"]);
   });
 
   it("同一输入连续两次生成结果完全相同", () => {
@@ -85,10 +85,10 @@ describe("AC3 output_schema 与期望快照一致", () => {
     expect((attachment.items as Record<string, unknown>).required).toEqual(["file_id", "file_name"]);
   });
 
-  it("金额字段与数字字段同为 number，但 x-field-type 区分", () => {
+  it("评分字段与数字字段同为 number，但 x-field-type 区分", () => {
     const schema = buildOutputSchema(FIELDS, { title: "活动复盘输出表单" });
-    expect(schema.properties.cost_total.type).toBe("number");
-    expect(schema.properties.cost_total["x-field-type"]).toBe("amount");
+    expect(schema.properties.report_at.type).toBe("number");
+    expect(schema.properties.report_at["x-field-type"]).toBe("rating");
     expect(schema.properties.attendee_count["x-field-type"]).toBe("number");
   });
 

@@ -48,7 +48,7 @@ function initialFields(): FormField[] {
   if (demo === "all") return FIELD_TYPES.map((item) => createField(item.id, 0));
   const type = params.get("type");
   if (demo === "field" && type) return [createField(type as FieldTypeId, 0)];
-  return [createField("text", 0), createField("amount", 1)];
+  return [createField("text", 0), createField("dropdown", 1)];
 }
 
 export default function App() {

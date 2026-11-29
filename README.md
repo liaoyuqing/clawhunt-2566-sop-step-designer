@@ -97,12 +97,12 @@ scripts/capture_screenshots.py  Playwright 取证脚本
 | `textarea` 多行文本 | string | 是 | 否 |
 | `number` 数字 | number | 是 | 否 |
 | `date` 日期 | string | 是 | 否 |
-| `datetime` 日期时间 | string | 是 | 否 |
+| `rating` 评分 | number | 是 | 否 |
+| `dropdown` 下拉 | string | 否 | 是 |
 | `radio` 单选 | string | 否 | 是 |
 | `checkbox` 多选 | array | 否 | 是 |
 | `attachment` 附件 | array | 否 | 否 |
-| `member` 成员 | array | 否 | 否 |
-| `amount` 金额 | number（分） | 是 | 否 |
+| `member` 人员选择 | array | 否 | 否 |
 
 选项来源二选一：字典编码写进 `x-option-source: dictionary` + `x-dictionary-code`，不展开枚举；固定选项写进 `enum` + `x-enum-labels`。附件与成员是对象数组，子结构 `file_id`/`file_name` 与 `user_id`/`display_name` 固定。
 

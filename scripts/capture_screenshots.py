@@ -17,12 +17,12 @@ FIELD_TYPES = [
     ("textarea", "多行文本"),
     ("number", "数字"),
     ("date", "日期"),
-    ("datetime", "日期时间"),
+    ("rating", "评分"),
     ("radio", "单选"),
     ("checkbox", "多选"),
     ("attachment", "附件"),
-    ("member", "成员"),
-    ("amount", "金额"),
+    ("member", "人员选择"),
+    ("dropdown", "下拉"),
 ]
 
 CODE = chr(96)
@@ -86,7 +86,7 @@ def main():
         if len(options) != 6 or len(UNIQUE) != 6:
             print("OPERATOR_SET_UNEXPECTED %d/%d %s" % (len(options), len(UNIQUE), options), file=sys.stderr)
             return 3
-        taken.append(("03-condition-editor.png", "条件编辑器，运算符下拉实测六项：" + ",".join(options)))
+        taken.append(("03-condition-editor.png", "条件编辑器，运算符下拉实测六项（eq/ne/in/gte/lte/exists）：" + ",".join(options)))
 
         for index, (field_type, label) in enumerate(FIELD_TYPES, start=4):
             # 单字段页面较高，放大视口让右侧预览与左侧字段设置一次拍全

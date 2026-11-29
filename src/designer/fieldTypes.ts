@@ -9,12 +9,12 @@ export type FieldTypeId =
   | "textarea"
   | "number"
   | "date"
-  | "datetime"
+  | "rating"
+  | "dropdown"
   | "radio"
   | "checkbox"
   | "attachment"
-  | "member"
-  | "amount";
+  | "member";
 
 export type JsonType = "string" | "number" | "integer" | "array";
 
@@ -86,14 +86,24 @@ export const FIELD_TYPES: ReadonlyArray<FieldTypeDescriptor> = [
     description: "YYYY-MM-DD 形式的日期",
   },
   {
-    id: "datetime",
-    label: "日期时间",
-    icon: "TimeIcon",
-    jsonType: "string",
+    id: "rating",
+    label: "评分",
+    icon: "StarIcon",
+    jsonType: "number",
     supportsRange: true,
     optionSource: false,
     multiValue: false,
-    description: "YYYY-MM-DD HH:mm 形式的日期时间",
+    description: "1 到 5 星评分，可设置上下限",
+  },
+  {
+    id: "dropdown",
+    label: "下拉",
+    icon: "ViewListIcon",
+    jsonType: "string",
+    supportsRange: false,
+    optionSource: true,
+    multiValue: false,
+    description: "从字典或固定选项中选一项，选项较多时使用",
   },
   {
     id: "radio",
@@ -135,16 +145,6 @@ export const FIELD_TYPES: ReadonlyArray<FieldTypeDescriptor> = [
     multiValue: true,
     description: "从组织成员中选择，可限制人数",
   },
-  {
-    id: "amount",
-    label: "金额",
-    icon: "MoneyIcon",
-    jsonType: "number",
-    supportsRange: true,
-    optionSource: false,
-    multiValue: false,
-    description: "以「分」为单位的整数金额，可设置上下限",
-  },
 ];
 
 export const FIELD_TYPE_IDS: ReadonlyArray<FieldTypeId> = FIELD_TYPES.map((item) => item.id);
@@ -161,10 +161,11 @@ export function requireFieldType(id: FieldTypeId | string): FieldTypeDescriptor 
 
 /** 新建字段时的默认选项，便于设计器一键添加后立即可预览 */
 export function defaultOptionsFor(id: FieldTypeId): FieldOptionSource | undefined {
-  if (id === "radio" || id === "checkbox") {
+  if (id === "radio" || id === "checkbox" || id === "dropdown") {
     return {
       kind: "static",
       multiple: id === "checkbox",
+      // 下拉与单选共用同一份选项来源机制，默认两项便于一键添加后立即可预览
       items: [
         { label: "通过", value: "pass" },
         { label: "驳回", value: "reject" },

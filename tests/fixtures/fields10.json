@@ -31,9 +31,11 @@
   },
   {
     "id": "report_at",
-    "type": "datetime",
-    "label": "提交时间",
-    "required": false
+    "type": "rating",
+    "label": "提交时间评分",
+    "required": false,
+    "min": 1,
+    "max": 5
   },
   {
     "id": "quality_level",
@@ -80,11 +82,13 @@
     "maxItems": 3
   },
   {
-    "id": "cost_total",
-    "type": "amount",
-    "label": "总成本",
+    "id": "priority_level",
+    "type": "dropdown",
+    "label": "优先级",
     "required": true,
-    "min": 0,
-    "max": 100000000
+    "options": {
+      "kind": "dictionary",
+      "dictionaryCode": "dict_priority"
+    }
   }
 ]

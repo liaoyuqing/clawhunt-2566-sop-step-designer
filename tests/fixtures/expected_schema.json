@@ -30,9 +30,11 @@
       "x-field-type": "date"
     },
     "report_at": {
-      "type": "string",
-      "title": "提交时间",
-      "x-field-type": "datetime"
+      "type": "number",
+      "title": "提交时间评分",
+      "x-field-type": "rating",
+      "minimum": 1,
+      "maximum": 5
     },
     "quality_level": {
       "type": "string",
@@ -99,12 +101,12 @@
       },
       "maxItems": 3
     },
-    "cost_total": {
-      "type": "number",
-      "title": "总成本",
-      "x-field-type": "amount",
-      "minimum": 0,
-      "maximum": 100000000
+    "priority_level": {
+      "type": "string",
+      "title": "优先级",
+      "x-field-type": "dropdown",
+      "x-option-source": "dictionary",
+      "x-dictionary-code": "dict_priority"
     }
   },
   "required": [
@@ -112,7 +114,7 @@
     "summary_detail",
     "attendee_count",
     "quality_level",
-    "cost_total"
+    "priority_level"
   ],
   "x-schema-version": "sop-output-schema/v1"
 }

@@ -26,7 +26,7 @@ function numeric(value: number | string | undefined): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-/** 只有可比较的范围（数值、金额、日期、日期时间、文本长度）才检查下限大于上限 */
+/** 只有可比较的范围（数值、金额、日期、评分、文本长度）才检查下限大于上限 */
 export function validateField(field: FormField): FieldIssue[] {
   const issues: FieldIssue[] = [];
   if (!field.label.trim()) {
@@ -41,7 +41,7 @@ export function validateField(field: FormField): FieldIssue[] {
     const min = numeric(field.min);
     const max = numeric(field.max);
     // 日期与文本按字符串比较（YYYY-MM-DD 与长度都满足字典序比较）
-    const textual = field.type === "date" || field.type === "datetime";
+    const textual = field.type === "date";
     if (textual) {
       const minText = typeof field.min === "string" ? field.min : undefined;
       const maxText = typeof field.max === "string" ? field.max : undefined;
@@ -83,7 +83,7 @@ const LABEL_TOKENS: ReadonlyArray<[string, string]> = [
   ["标题", "title"],
   ["正文", "detail"],
   ["人数", "count"],
-  ["金额", "amount"],
+  ["金额", "cost"],
   ["成本", "cost"],
   ["附件", "attachment"],
   ["负责人", "owner"],

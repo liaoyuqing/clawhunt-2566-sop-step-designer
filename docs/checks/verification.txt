@@ -10,19 +10,21 @@ TSC_EXIT=0
 
  RUN  v2.1.9 E:/ch2566
 
- ✓ tests/calendar.test.ts (19 tests) 13ms
- ✓ tests/condition.test.ts (25 tests) 19ms
- ✓ tests/matrix.test.ts (1 test) 10ms
- ✓ tests/timeRule.test.ts (34 tests) 17ms
- ✓ tests/schemaCompat.test.ts (15 tests) 13ms
- ✓ tests/outputSchema.test.ts (16 tests) 14ms
- ✓ tests/designer.test.tsx (17 tests) 590ms
- ✓ tests/stepPanel.test.tsx (16 tests) 524ms
+ ✓ tests/calendar.test.ts (19 tests) 37ms
+ ✓ tests/condition.test.ts (25 tests) 72ms
+ ✓ tests/schemaCompat.test.ts (15 tests) 53ms
+ ✓ tests/outputSchema.test.ts (16 tests) 75ms
+ ✓ tests/matrix.test.ts (1 test) 77ms
+ ✓ tests/timeRule.test.ts (34 tests) 107ms
+ ✓ tests/stepPanel.test.tsx (16 tests) 1045ms
+   ✓ 步骤属性面板 > 条件编辑器新增行后运算符下拉只有六个选项 322ms
+ ✓ tests/designer.test.tsx (17 tests) 1361ms
+   ✓ AC1 十种字段都能添加并在预览中渲染 > 字段面板列出 10 种字段类型 387ms
 
  Test Files  8 passed (8)
       Tests  143 passed (143)
-   Start at  21:36:29
-   Duration  8.41s (transform 848ms, setup 9.32s, collect 1.45s, tests 1.20s, environment 14.26s, prepare 1.42s)
+   Start at  21:58:01
+   Duration  15.17s (transform 2.53s, setup 5.96s, collect 3.81s, tests 2.83s, environment 33.25s, prepare 3.05s)
 TEST_EXIT=0
 
 ## npx vite build
@@ -33,10 +35,10 @@ rendering chunks...
 computing gzip size...
 dist/index.html                   0.45 kB │ gzip:  0.35 kB
 dist/assets/index-BxCDbE7B.css   30.52 kB │ gzip:  5.65 kB
-dist/assets/index-BFHXrhrU.js   192.69 kB │ gzip: 60.30 kB
-✓ built in 861ms
+dist/assets/index-Bi3Vf34M.js   192.92 kB │ gzip: 60.34 kB
+✓ built in 998ms
 BUILD_EXIT=0
 
 ## node scripts/ac_states.mjs
-WROTE docs/checks/ac-states.log lines=26 size=1759
+WROTE docs/checks/ac-states.log lines=26 size=1745
 STATES_EXIT=0

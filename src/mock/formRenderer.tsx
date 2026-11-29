@@ -104,20 +104,34 @@ export function FieldPreview({ name, property, readOnly }: { name: string; prope
           onChange={(event) => setText(event.target.value)}
           {...common}
         />
-      ) : type === "number" || type === "amount" ? (
+      ) : type === "number" ? (
         <div className="preview-field__inline">
           <input
             className="preview-field__control"
             type="number"
-            placeholder={property["x-placeholder"] ?? (type === "amount" ? "以分为单位" : "")}
+            placeholder={property["x-placeholder"] ?? ""}
             {...common}
           />
-          {type === "amount" ? <span className="preview-field__unit">分</span> : null}
         </div>
       ) : type === "date" ? (
         <input className="preview-field__control" type="date" {...common} />
-      ) : type === "datetime" ? (
-        <input className="preview-field__control" type="datetime-local" {...common} />
+      ) : type === "rating" ? (
+        <div className="preview-field__options preview-field__rating">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <label key={star} className="preview-field__option">
+              <input type="radio" name={name} value={star} {...common} /> {star}
+            </label>
+          ))}
+        </div>
+      ) : type === "dropdown" ? (
+        <select className="preview-field__control" {...common} defaultValue="">
+          <option value="">请选择</option>
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
       ) : type === "radio" ? (
         <div className="preview-field__options">
           {options.map((option) => (

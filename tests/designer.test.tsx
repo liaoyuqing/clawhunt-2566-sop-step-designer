@@ -70,10 +70,10 @@ describe("AC1 十种字段都能添加并在预览中渲染", () => {
 
   it("添加字段后可以看到生成的 output_schema", () => {
     render(<DesignerHarness initial={[]} />);
-    addField("amount");
+    addField("rating");
     fireEvent.click(screen.getByRole("button", { name: "查看 output_schema" }));
     const json = screen.getByTestId("schema-json").textContent ?? "";
-    expect(json).toContain('"x-field-type": "amount"');
+    expect(json).toContain('"x-field-type": "rating"');
     expect(json).toContain('"type": "number"');
   });
 
