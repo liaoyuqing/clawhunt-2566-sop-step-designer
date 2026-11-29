@@ -1,0 +1,506 @@
+[
+  {
+    "base": "trigger",
+    "unit": "workday",
+    "offset": -10,
+    "text": "流程触发前 10 个工作日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-02-16 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "workday",
+    "offset": -3,
+    "text": "流程触发前 3 个工作日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-02-25 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "workday",
+    "offset": -1,
+    "text": "流程触发前 1 个工作日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-02-27 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "workday",
+    "offset": 0,
+    "text": "流程触发当天",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-02 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "workday",
+    "offset": 1,
+    "text": "流程触发后 1 个工作日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-03 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "workday",
+    "offset": 3,
+    "text": "流程触发后 3 个工作日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-05 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "workday",
+    "offset": 5,
+    "text": "流程触发后 5 个工作日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-09 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "work_hour",
+    "offset": -10,
+    "text": "流程触发前 10 个工作小时",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-02-27 09:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "work_hour",
+    "offset": -3,
+    "text": "流程触发前 3 个工作小时",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-02-27 16:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "work_hour",
+    "offset": -1,
+    "text": "流程触发前 1 个工作小时",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-02 09:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "work_hour",
+    "offset": 0,
+    "text": "流程触发当时",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-02 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "work_hour",
+    "offset": 1,
+    "text": "流程触发后 1 个工作小时",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-02 11:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "work_hour",
+    "offset": 3,
+    "text": "流程触发后 3 个工作小时",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-02 13:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "work_hour",
+    "offset": 5,
+    "text": "流程触发后 5 个工作小时",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-02 15:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "natural_day",
+    "offset": -10,
+    "text": "流程触发前 10 个自然日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-02-20 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "natural_day",
+    "offset": -3,
+    "text": "流程触发前 3 个自然日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-02-27 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "natural_day",
+    "offset": -1,
+    "text": "流程触发前 1 个自然日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-01 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "natural_day",
+    "offset": 0,
+    "text": "流程触发当天",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-02 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "natural_day",
+    "offset": 1,
+    "text": "流程触发后 1 个自然日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-03 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "natural_day",
+    "offset": 3,
+    "text": "流程触发后 3 个自然日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-05 10:00"
+  },
+  {
+    "base": "trigger",
+    "unit": "natural_day",
+    "offset": 5,
+    "text": "流程触发后 5 个自然日",
+    "anchor": "2026-03-02 10:00",
+    "deadline": "2026-03-07 10:00"
+  },
+  {
+    "base": "previous_step",
+    "unit": "workday",
+    "offset": -10,
+    "text": "上一步完成前 10 个工作日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-02-18 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "workday",
+    "offset": -3,
+    "text": "上一步完成前 3 个工作日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-02-27 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "workday",
+    "offset": -1,
+    "text": "上一步完成前 1 个工作日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-03 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "workday",
+    "offset": 0,
+    "text": "上一步完成当天",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-04 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "workday",
+    "offset": 1,
+    "text": "上一步完成后 1 个工作日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-05 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "workday",
+    "offset": 3,
+    "text": "上一步完成后 3 个工作日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-09 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "workday",
+    "offset": 5,
+    "text": "上一步完成后 5 个工作日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-11 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "work_hour",
+    "offset": -10,
+    "text": "上一步完成前 10 个工作小时",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-03 13:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "work_hour",
+    "offset": -3,
+    "text": "上一步完成前 3 个工作小时",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-04 11:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "work_hour",
+    "offset": -1,
+    "text": "上一步完成前 1 个工作小时",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-04 13:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "work_hour",
+    "offset": 0,
+    "text": "上一步完成当时",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-04 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "work_hour",
+    "offset": 1,
+    "text": "上一步完成后 1 个工作小时",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-04 15:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "work_hour",
+    "offset": 3,
+    "text": "上一步完成后 3 个工作小时",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-04 17:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "work_hour",
+    "offset": 5,
+    "text": "上一步完成后 5 个工作小时",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-05 10:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "natural_day",
+    "offset": -10,
+    "text": "上一步完成前 10 个自然日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-02-22 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "natural_day",
+    "offset": -3,
+    "text": "上一步完成前 3 个自然日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-01 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "natural_day",
+    "offset": -1,
+    "text": "上一步完成前 1 个自然日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-03 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "natural_day",
+    "offset": 0,
+    "text": "上一步完成当天",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-04 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "natural_day",
+    "offset": 1,
+    "text": "上一步完成后 1 个自然日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-05 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "natural_day",
+    "offset": 3,
+    "text": "上一步完成后 3 个自然日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-07 14:30"
+  },
+  {
+    "base": "previous_step",
+    "unit": "natural_day",
+    "offset": 5,
+    "text": "上一步完成后 5 个自然日",
+    "anchor": "2026-03-04 14:30",
+    "deadline": "2026-03-09 14:30"
+  },
+  {
+    "base": "business_date",
+    "unit": "workday",
+    "offset": -10,
+    "text": "活动开始前 10 个工作日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-02-20 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "workday",
+    "offset": -3,
+    "text": "活动开始前 3 个工作日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-03 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "workday",
+    "offset": -1,
+    "text": "活动开始前 1 个工作日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-05 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "workday",
+    "offset": 0,
+    "text": "活动开始当天",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-06 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "workday",
+    "offset": 1,
+    "text": "活动开始后 1 个工作日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-09 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "workday",
+    "offset": 3,
+    "text": "活动开始后 3 个工作日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-11 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "workday",
+    "offset": 5,
+    "text": "活动开始后 5 个工作日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-13 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "work_hour",
+    "offset": -10,
+    "text": "活动开始前 10 个工作小时",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-04 17:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "work_hour",
+    "offset": -3,
+    "text": "活动开始前 3 个工作小时",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-05 15:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "work_hour",
+    "offset": -1,
+    "text": "活动开始前 1 个工作小时",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-05 17:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "work_hour",
+    "offset": 0,
+    "text": "活动开始当时",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-06 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "work_hour",
+    "offset": 1,
+    "text": "活动开始后 1 个工作小时",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-06 10:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "work_hour",
+    "offset": 3,
+    "text": "活动开始后 3 个工作小时",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-06 12:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "work_hour",
+    "offset": 5,
+    "text": "活动开始后 5 个工作小时",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-06 14:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "natural_day",
+    "offset": -10,
+    "text": "活动开始前 10 个自然日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-02-24 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "natural_day",
+    "offset": -3,
+    "text": "活动开始前 3 个自然日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-03 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "natural_day",
+    "offset": -1,
+    "text": "活动开始前 1 个自然日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-05 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "natural_day",
+    "offset": 0,
+    "text": "活动开始当天",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-06 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "natural_day",
+    "offset": 1,
+    "text": "活动开始后 1 个自然日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-07 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "natural_day",
+    "offset": 3,
+    "text": "活动开始后 3 个自然日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-09 09:00"
+  },
+  {
+    "base": "business_date",
+    "unit": "natural_day",
+    "offset": 5,
+    "text": "活动开始后 5 个自然日",
+    "anchor": "2026-03-06 09:00",
+    "deadline": "2026-03-11 09:00"
+  }
+]

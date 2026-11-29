@@ -1,0 +1,90 @@
+[
+  {
+    "id": "summary_title",
+    "type": "text",
+    "label": "复盘标题",
+    "required": true,
+    "placeholder": "请输入标题",
+    "min": 2,
+    "max": 60
+  },
+  {
+    "id": "summary_detail",
+    "type": "textarea",
+    "label": "复盘正文",
+    "required": true,
+    "max": 2000
+  },
+  {
+    "id": "attendee_count",
+    "type": "number",
+    "label": "到场人数",
+    "required": true,
+    "min": 0,
+    "max": 5000
+  },
+  {
+    "id": "event_date",
+    "type": "date",
+    "label": "活动日期",
+    "required": false
+  },
+  {
+    "id": "report_at",
+    "type": "datetime",
+    "label": "提交时间",
+    "required": false
+  },
+  {
+    "id": "quality_level",
+    "type": "radio",
+    "label": "质量评级",
+    "required": true,
+    "options": {
+      "kind": "dictionary",
+      "dictionaryCode": "dict_priority"
+    }
+  },
+  {
+    "id": "follow_ups",
+    "type": "checkbox",
+    "label": "后续动作",
+    "required": false,
+    "options": {
+      "kind": "static",
+      "multiple": true,
+      "items": [
+        {
+          "label": "回访",
+          "value": "callback"
+        },
+        {
+          "label": "补拍",
+          "value": "reshoot"
+        }
+      ]
+    }
+  },
+  {
+    "id": "attachments",
+    "type": "attachment",
+    "label": "现场附件",
+    "required": false,
+    "maxItems": 5
+  },
+  {
+    "id": "owners",
+    "type": "member",
+    "label": "复盘负责人",
+    "required": false,
+    "maxItems": 3
+  },
+  {
+    "id": "cost_total",
+    "type": "amount",
+    "label": "总成本",
+    "required": true,
+    "min": 0,
+    "max": 100000000
+  }
+]

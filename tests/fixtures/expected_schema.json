@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "活动复盘输出表单",
+  "properties": {
+    "summary_title": {
+      "type": "string",
+      "title": "复盘标题",
+      "x-field-type": "text",
+      "x-placeholder": "请输入标题",
+      "minimum": 2,
+      "maximum": 60
+    },
+    "summary_detail": {
+      "type": "string",
+      "title": "复盘正文",
+      "x-field-type": "textarea",
+      "maximum": 2000
+    },
+    "attendee_count": {
+      "type": "number",
+      "title": "到场人数",
+      "x-field-type": "number",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "event_date": {
+      "type": "string",
+      "title": "活动日期",
+      "x-field-type": "date"
+    },
+    "report_at": {
+      "type": "string",
+      "title": "提交时间",
+      "x-field-type": "datetime"
+    },
+    "quality_level": {
+      "type": "string",
+      "title": "质量评级",
+      "x-field-type": "radio",
+      "x-option-source": "dictionary",
+      "x-dictionary-code": "dict_priority"
+    },
+    "follow_ups": {
+      "type": "array",
+      "title": "后续动作",
+      "x-field-type": "checkbox",
+      "x-option-source": "static",
+      "enum": [
+        "callback",
+        "reshoot"
+      ],
+      "x-enum-labels": [
+        "回访",
+        "补拍"
+      ]
+    },
+    "attachments": {
+      "type": "array",
+      "title": "现场附件",
+      "x-field-type": "attachment",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file_id": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "file_id",
+          "file_name"
+        ]
+      },
+      "maxItems": 5
+    },
+    "owners": {
+      "type": "array",
+      "title": "复盘负责人",
+      "x-field-type": "member",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      },
+      "maxItems": 3
+    },
+    "cost_total": {
+      "type": "number",
+      "title": "总成本",
+      "x-field-type": "amount",
+      "minimum": 0,
+      "maximum": 100000000
+    }
+  },
+  "required": [
+    "summary_title",
+    "summary_detail",
+    "attendee_count",
+    "quality_level",
+    "cost_total"
+  ],
+  "x-schema-version": "sop-output-schema/v1"
+}
