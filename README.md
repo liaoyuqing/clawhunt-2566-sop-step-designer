@@ -7,7 +7,7 @@
 ## 1. 运行与测试
 
 ```bash
-npm install          # 依赖走公共 registry，实测 203 个包
+npm ci               # 从锁文件复原（registry 走公共源），exit 0
 npm run dev          # 开发服务器，端口 4399
 npm run typecheck    # npx tsc --noEmit
 npm test             # npx vitest run
