@@ -8,7 +8,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-BASE = os.environ.get("PREVIEW_BASE", "http://localhost:4399")
+PREVIEW_HOST = os.environ.get("PREVIEW_HOST", "127.0.0.1")
+BASE = os.environ.get("PREVIEW_BASE", "http://%s:4399" % PREVIEW_HOST)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "screenshots")
 OUT = os.path.abspath(OUT)
 

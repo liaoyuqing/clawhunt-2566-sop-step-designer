@@ -22,7 +22,7 @@ export interface AssetsPanelProps {
   onAddKnowledge: () => KnowledgeAsset;
 }
 
-/** 在光标处插入变量占位，返回新正文与新光标位置 */
+/** 在光标处插入变量标记，返回新正文与新光标位置 */
 export function insertVariable(body: string, token: string, caret: number): { body: string; caret: number } {
   const safeCaret = Math.max(0, Math.min(caret, body.length));
   return {
@@ -135,7 +135,7 @@ function ScriptEditor({ script, index, onChange, onRemove }: ScriptEditorProps) 
         hostRef={hostRef}
         label={"话术正文 " + (index + 1)}
         rows={3}
-        placeholder="正文支持变量占位，例如 {{member.name}}"
+        placeholder="正文支持变量标记，例如 {{member.name}}"
         value={script.body}
         onChange={(next) => onChange({ ...script, body: next })}
       />

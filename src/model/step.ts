@@ -21,7 +21,7 @@ export interface CheckItem {
 export interface ScriptAsset {
   id: string;
   title: string;
-  /** 话术正文，支持 {{变量}} 占位 */
+  /** 话术正文，支持 {{变量}} 标记 */
   body: string;
 }
 

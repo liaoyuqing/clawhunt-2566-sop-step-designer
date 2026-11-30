@@ -106,7 +106,7 @@ describe("步骤属性面板", () => {
     expect(toggle.value).toBe("物料清单已确认");
   });
 
-  it("话术插入变量按钮把占位符写进正文", () => {
+  it("话术插入变量按钮把变量标记写进正文", () => {
     resetRowSequence();
     render(<PanelHarness initial={createStepProperties()} />);
     fireEvent.click(screen.getByRole("button", { name: "新增话术" }));

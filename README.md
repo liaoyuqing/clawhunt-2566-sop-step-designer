@@ -8,7 +8,7 @@
 
 ```bash
 npm install          # 依赖走公共 registry，实测 203 个包
-npm run dev          # 开发服务器 http://localhost:4399
+npm run dev          # 开发服务器，端口 4399
 npm run typecheck    # npx tsc --noEmit
 npm test             # npx vitest run
 npm run build        # tsc --noEmit && vite build，产物在 dist/

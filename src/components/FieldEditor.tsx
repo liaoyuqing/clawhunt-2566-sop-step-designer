@@ -167,7 +167,7 @@ export function FieldEditor({ field, onChange, onRemove }: FieldEditorProps) {
 
       <div className="field-editor__footer">
         <Button variant="text" onClick={() => setShowAdvanced(!showAdvanced)}>
-          {showAdvanced ? "收起说明" : "占位与说明"}
+          {showAdvanced ? "收起说明" : "提示与说明"}
         </Button>
         <Button variant="text" theme="danger" onClick={onRemove}>
           删除字段
@@ -176,8 +176,8 @@ export function FieldEditor({ field, onChange, onRemove }: FieldEditorProps) {
       {showAdvanced ? (
         <>
           <TextField
-            label="占位提示"
-            placeholder="占位提示"
+            label="输入提示"
+            placeholder="输入提示"
             value={field.placeholder ?? ""}
             onChange={(next) => patch({ placeholder: next })}
           />
