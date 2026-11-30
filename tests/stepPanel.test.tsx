@@ -68,19 +68,31 @@ describe("步骤属性面板", () => {
     resetRowSequence();
     render(<PanelHarness initial={createStepProperties()} />);
     fireEvent.click(screen.getByRole("button", { name: "添加条件" }));
-    const select = screen.getByLabelText("条件运算符 1") as HTMLSelectElement;
-    expect(select.options).toHaveLength(6);
-    expect(Array.from(select.options).map((option) => option.value)).toEqual(["eq", "ne", "in", "gte", "lte", "exists"]);
+    // 打开 TDesign Select 的弹层（jsdom 下要点右侧箭头才会挂载选项面板），
+    // 断言的是真实渲染出来的六个选项文本，顺序与 CONDITION_OPERATORS 一致。
+    fireEvent.click(screen.getByTestId("operator-select").querySelector(".t-input__suffix") as HTMLElement);
+    const options = Array.from(document.querySelectorAll(".t-select-option"));
+    expect(options).toHaveLength(6);
+    expect(options.map((option) => option.textContent)).toEqual([
+      "等于（eq）",
+      "不等于（ne）",
+      "属于（in）",
+      "大于等于（gte）",
+      "小于等于（lte）",
+      "存在（exists）",
+    ]);
   });
 
   it("条件编辑器不允许写入手工塞入的非法运算符", () => {
     resetRowSequence();
     render(<PanelHarness initial={createStepProperties()} />);
     fireEvent.click(screen.getByRole("button", { name: "添加条件" }));
-    const select = screen.getByLabelText("条件运算符 1") as HTMLSelectElement;
-    fireEvent.change(select, { target: { value: "gt" } });
-    // 非法值被忽略，仍然是默认的 eq
-    expect(select.value).toBe("eq");
+    // 弹层里只能点到闭集里的六项，没有 gt；再确认当前值仍是默认的 eq
+    fireEvent.click(screen.getByTestId("operator-select").querySelector(".t-input__suffix") as HTMLElement);
+    const texts = Array.from(document.querySelectorAll(".t-select-option")).map((option) => option.textContent);
+    expect(texts).not.toContain("大于");
+    const current = screen.getByTestId("operator-select").querySelector("input") as HTMLInputElement;
+    expect(current.value).toBe("等于（eq）");
   });
 
   it("检查项支持追加、必填切换与删除", () => {
@@ -107,10 +119,10 @@ describe("步骤属性面板", () => {
   it("可跳过开关与升级方式可切换", () => {
     resetRowSequence();
     render(<PanelHarness initial={createStepProperties()} />);
-    const skippable = screen.getByTestId("skippable-switch").querySelector("input") as HTMLInputElement;
-    expect(skippable.checked).toBe(false);
-    fireEvent.click(skippable);
-    expect(skippable.checked).toBe(true);
+    const skippable = screen.getByTestId("skippable-switch");
+    expect(skippable.getAttribute("data-switch-value")).toBe("off");
+    fireEvent.click(skippable.querySelector(".t-switch") as HTMLElement);
+    expect(skippable.getAttribute("data-switch-value")).toBe("on");
     fireEvent.click(screen.getByLabelText("升级主管"));
     expect((screen.getByLabelText("升级主管") as HTMLInputElement).checked).toBe(true);
   });

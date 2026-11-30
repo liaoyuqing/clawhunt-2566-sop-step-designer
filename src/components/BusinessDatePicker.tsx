@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useMemo } from "react";
+import { Select } from "tdesign-react";
 
 /** 业务对象日期字段字典（来自业务对象桩，依赖 S2-WB 业务模型定义） */
 export const BUSINESS_DATE_FIELDS: ReadonlyArray<{ path: string; label: string; demo: string }> = [
@@ -13,35 +14,31 @@ export interface BusinessDatePickerProps {
   onChange: (fieldPath: string, label: string) => void;
 }
 
-/** 业务对象日期字段选择器 */
+/** 业务对象日期字段选择器：TDesign Select，选项带字段路径，选中即回写标签 */
 export function BusinessDatePicker({ value, onChange }: BusinessDatePickerProps) {
-  const [open, setOpen] = useState(false);
-  const current = BUSINESS_DATE_FIELDS.find((item) => item.path === value);
+  const options = useMemo(
+    () =>
+      BUSINESS_DATE_FIELDS.map((item) => ({
+        label: item.label + "（" + item.path + "）",
+        value: item.path,
+      })),
+    [],
+  );
+
   return (
-    <div className="picker">
-      <button type="button" className="picker__trigger" onClick={() => setOpen(!open)}>
-        {current ? current.label + "（" + current.path + "）" : "选择日期字段"}
-        <span className="picker__caret">{open ? "▴" : "▾"}</span>
-      </button>
-      {open ? (
-        <ul className="picker__list">
-          {BUSINESS_DATE_FIELDS.map((item) => (
-            <li key={item.path}>
-              <button
-                type="button"
-                className={"picker__item" + (item.path === value ? " picker__item--active" : "")}
-                onClick={() => {
-                  onChange(item.path, item.label);
-                  setOpen(false);
-                }}
-              >
-                <span>{item.label}</span>
-                <span className="picker__code">{item.path}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
+    <Select
+      className="business-date-picker"
+      data-testid="business-date-picker"
+      value={value}
+      placeholder="选择日期字段"
+      options={options}
+      inputProps={{ "aria-label": "业务对象日期字段" } as never}
+      onChange={(next) => {
+        const path = String(next ?? "");
+        const found = BUSINESS_DATE_FIELDS.find((item) => item.path === path);
+        if (!found) return;
+        onChange(found.path, found.label);
+      }}
+    />
   );
 }

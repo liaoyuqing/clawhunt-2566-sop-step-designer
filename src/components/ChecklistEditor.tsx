@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Button } from "tdesign-react";
 import type { CheckItem } from "../model/step";
+import { SwitchField, TextField } from "../ui";
 
 export interface ChecklistEditorProps {
   items: CheckItem[];
@@ -45,39 +47,38 @@ export function ChecklistEditor({ items, onChange, onAddItem }: ChecklistEditorP
           {items.map((item, index) => (
             <li key={item.id} className="checklist__item" data-testid={"checkitem-" + index}>
               <span className="checklist__index">{index + 1}</span>
-              <input
-                className="text-input"
-                aria-label={"检查项 " + (index + 1)}
+              <TextField
+                label={"检查项 " + (index + 1)}
                 value={item.label}
-                onChange={(event) => patch(item.id, { label: event.target.value })}
+                onChange={(next) => patch(item.id, { label: next })}
               />
-              <label className="switch">
-                <input
-                  type="checkbox"
-                  checked={item.required}
-                  onChange={(event) => patch(item.id, { required: event.target.checked })}
-                />
-                <span>{item.required ? "必填" : "可选"}</span>
-              </label>
+              <SwitchField
+                label={"检查项必填 " + (index + 1)}
+                testId={"checkitem-required-" + index}
+                checked={item.required}
+                labelText={item.required ? "必填" : "可选"}
+                onChange={(checked) => patch(item.id, { required: checked })}
+              />
               <span className="checklist__ops">
-                <button type="button" className="link-button" onClick={() => move(index, -1)} disabled={index === 0}>
+                <Button variant="text" size="small" disabled={index === 0} onClick={() => move(index, -1)}>
                   上移
-                </button>
-                <button
-                  type="button"
-                  className="link-button"
-                  onClick={() => move(index, 1)}
+                </Button>
+                <Button
+                  variant="text"
+                  size="small"
                   disabled={index === items.length - 1}
+                  onClick={() => move(index, 1)}
                 >
                   下移
-                </button>
-                <button
-                  type="button"
-                  className="link-button link-button--danger"
+                </Button>
+                <Button
+                  variant="text"
+                  theme="danger"
+                  size="small"
                   onClick={() => onChange(items.filter((row) => row.id !== item.id))}
                 >
                   删除
-                </button>
+                </Button>
               </span>
             </li>
           ))}
@@ -85,25 +86,19 @@ export function ChecklistEditor({ items, onChange, onAddItem }: ChecklistEditorP
       )}
 
       <div className="inline-add">
-        <input
-          className="text-input"
-          aria-label="新检查项"
+        <TextField
+          label="新检查项"
           placeholder="例如：现场照片已上传"
           value={draft}
-          onChange={(event) => setDraft(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") {
-              event.preventDefault();
-              addByDraft();
-            }
-          }}
+          onChange={setDraft}
+          onEnter={addByDraft}
         />
-        <button type="button" className="secondary-button" onClick={addByDraft}>
+        <Button theme="default" variant="outline" onClick={addByDraft}>
           添加到检查项
-        </button>
-        <button type="button" className="link-button" onClick={() => onChange([...items, onAddItem()])}>
+        </Button>
+        <Button variant="text" onClick={() => onChange([...items, onAddItem()])}>
           追加空行
-        </button>
+        </Button>
       </div>
     </section>
   );

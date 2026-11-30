@@ -80,9 +80,10 @@ describe("AC1 十种字段都能添加并在预览中渲染", () => {
   it("调整必填开关后 schema 的 required 同步变化", () => {
     const field = createField("text", 0);
     render(<DesignerHarness initial={[field]} />);
-    const toggle = screen.getByLabelText("必填开关") as HTMLInputElement;
-    expect(toggle.checked).toBe(false);
-    fireEvent.click(toggle);
+    const toggle = screen.getByTestId("required-switch");
+    expect(toggle.getAttribute("data-switch-value")).toBe("off");
+    fireEvent.click(toggle.querySelector(".t-switch") as HTMLElement);
+    expect(toggle.getAttribute("data-switch-value")).toBe("on");
     fireEvent.click(screen.getByRole("button", { name: "查看 output_schema" }));
     expect(screen.getByTestId("schema-json").textContent).toContain('"required"');
   });

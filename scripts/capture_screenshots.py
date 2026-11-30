@@ -76,17 +76,21 @@ def main():
         page.locator('[data-testid="condition-editor"]').screenshot(
             path=os.path.join(OUT, "03-condition-editor.png")
         )
-        # 条件编辑器里有运算符下拉与字段路径下拉等多个 select，
-        # 这里只取运算符那一个，避免把各下拉的重复项拼成长串。
-        options = page.eval_on_selector(
-            '[data-testid="condition-editor"] [data-testid="operator-select"]',
-            "el => Array.from(el.options).map(o => o.value)",
+        # 下面紧接着读取运算符下拉的真实选项（读完后按 Esc 收起弹层）
+        # 运算符是 TDesign Select：点右侧箭头展开弹层，再读真实渲染出的选项文本。
+        page.locator('[data-testid="condition-editor"] [data-testid="operator-select"] .t-input__suffix').first.click()
+        page.wait_for_timeout(250)
+        options = page.eval_on_selector_all(
+            ".t-select-option",
+            "els => els.map(el => el.textContent.trim())",
         )
         UNIQUE = sorted(set(options))
         if len(options) != 6 or len(UNIQUE) != 6:
             print("OPERATOR_SET_UNEXPECTED %d/%d %s" % (len(options), len(UNIQUE), options), file=sys.stderr)
             return 3
-        taken.append(("03-condition-editor.png", "条件编辑器，运算符下拉实测六项（eq/ne/in/gte/lte/exists）：" + ",".join(options)))
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(200)
+        taken.append(("03-condition-editor.png", "条件编辑器，运算符下拉实测六项（eq/ne/in/gte/lte/exists）：" + "、".join(options)))
 
         for index, (field_type, label) in enumerate(FIELD_TYPES, start=4):
             # 单字段页面较高，放大视口让右侧预览与左侧字段设置一次拍全

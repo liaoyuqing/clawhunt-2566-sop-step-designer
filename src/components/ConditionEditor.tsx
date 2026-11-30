@@ -1,13 +1,12 @@
-import { useState } from "react";
+import { Button, Select } from "tdesign-react";
 import {
-  CONDITION_OPERATORS,
   CONDITION_OPERATOR_META,
   describeCondition,
   operatorOptions,
   validateConditionRow,
-  type ConditionOperator,
   type ConditionRow,
 } from "../designer/condition";
+import { TextField } from "../ui";
 
 export interface ConditionEditorProps {
   rows: ConditionRow[];
@@ -18,11 +17,9 @@ export interface ConditionEditorProps {
 /**
  * 条件编辑器：字段路径 / 运算符 / 取值三列，可多行。
  * 运算符下拉的选项只来自 CONDITION_OPERATORS（6 种），
- * 否则条件无法真实表达，也就不该被选到。
+ * 否则条件无法真实表达，也就不该被选到（AC4）。
  */
 export function ConditionEditor({ rows, onChange, onAddRow }: ConditionEditorProps) {
-  const [active, setActive] = useState<string | null>(null);
-
   const patchRow = (id: string, next: Partial<ConditionRow>) => {
     onChange(rows.map((row) => (row.id === id ? { ...row, ...next } : row)));
   };
@@ -36,6 +33,8 @@ export function ConditionEditor({ rows, onChange, onAddRow }: ConditionEditorPro
     onChange(next);
   };
 
+  const operatorSelectOptions = operatorOptions().map((option) => ({ label: option.label, value: option.value }));
+
   return (
     <section className="panel-block" data-testid="condition-editor">
       <header className="panel-block__header">
@@ -46,105 +45,80 @@ export function ConditionEditor({ rows, onChange, onAddRow }: ConditionEditorPro
       {rows.length === 0 ? (
         <p className="panel-empty">尚未设置条件，该步骤在无前置条件时直接执行</p>
       ) : (
-        <table className="condition-table">
-          <thead>
-            <tr>
-              <th>字段路径</th>
-              <th>运算符</th>
-              <th>取值</th>
-              <th className="condition-table__ops">操作</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, index) => {
-              const issues = validateConditionRow(row);
-              const meta = CONDITION_OPERATOR_META.find((item) => item.value === row.operator);
-              return (
-                <tr key={row.id} data-testid={"condition-row-" + index} className={issues.length ? "is-invalid" : ""}>
-                  <td>
-                    <input
-                      className="text-input"
-                      aria-label={"条件字段路径 " + (index + 1)}
-                      value={row.fieldPath}
-                      placeholder="business.amount"
-                      onChange={(event) => patchRow(row.id, { fieldPath: event.target.value })}
-                    />
-                  </td>
-                  <td>
-                    <select
-                      className="select-input"
-                      data-testid="operator-select"
-                      aria-label={"条件运算符 " + (index + 1)}
-                      value={row.operator}
-                      onChange={(event) => {
-                        const value = event.target.value;
-                        if (!(CONDITION_OPERATORS as ReadonlyArray<string>).includes(value)) return;
-                        patchRow(row.id, { operator: value as ConditionOperator });
-                      }}
-                    >
-                      {operatorOptions().map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-                    <span className="condition-table__hint">{meta?.hint}</span>
-                  </td>
-                  <td>
-                    {meta?.valueKind === "none" ? (
-                      <span className="condition-table__na">无需取值</span>
-                    ) : (
-                      <input
-                        className="text-input"
-                        aria-label={"条件取值 " + (index + 1)}
-                        value={row.value}
-                        placeholder={meta?.valueKind === "list" ? "多个取值用逗号分隔" : "取值"}
-                        onChange={(event) => patchRow(row.id, { value: event.target.value })}
-                      />
-                    )}
-                  </td>
-                  <td className="condition-table__ops">
-                    <button type="button" className="link-button" onClick={() => move(index, -1)} disabled={index === 0}>
-                      上移
-                    </button>
-                    <button
-                      type="button"
-                      className="link-button"
-                      onClick={() => move(index, 1)}
-                      disabled={index === rows.length - 1}
-                    >
-                      下移
-                    </button>
-                    <button
-                      type="button"
-                      className="link-button link-button--danger"
-                      onClick={() => onChange(rows.filter((item) => item.id !== row.id))}
-                    >
-                      删除
-                    </button>
-                    <button
-                      type="button"
-                      className="link-button"
-                      onClick={() => setActive(active === row.id ? null : row.id)}
-                    >
-                      {active === row.id ? "收起" : "说明"}
-                    </button>
-                  </td>
-                  {active === row.id ? (
-                    <td className="condition-table__detail" colSpan={4}>
-                      {describeCondition(row)}
-                    </td>
-                  ) : null}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="condition-table">
+          <div className="condition-table__head" aria-hidden="true">
+            <span>字段路径</span>
+            <span>运算符</span>
+            <span>取值</span>
+            <span className="condition-table__ops">操作</span>
+          </div>
+          {rows.map((row, index) => {
+            const issues = validateConditionRow(row);
+            const meta = CONDITION_OPERATOR_META.find((item) => item.value === row.operator);
+            return (
+              <div
+                key={row.id}
+                data-testid={"condition-row-" + index}
+                className={"condition-table__row" + (issues.length ? " is-invalid" : "")}
+              >
+                <TextField
+                  label={"条件字段路径 " + (index + 1)}
+                  placeholder="business.amount"
+                  invalid={issues.some((issue) => issue.field === "fieldPath")}
+                  value={row.fieldPath}
+                  onChange={(next) => patchRow(row.id, { fieldPath: next })}
+                />
+                <div className="condition-table__operator" data-testid="operator-select">
+                  <Select
+                    className="condition-operator"
+                    value={row.operator}
+                    options={operatorSelectOptions}
+                    inputProps={{ "aria-label": "条件运算符 " + (index + 1) } as never}
+                    onChange={(next) => patchRow(row.id, { operator: next as ConditionRow["operator"] })}
+                  />
+                  <span className="condition-table__hint">{meta?.hint}</span>
+                </div>
+                {meta?.valueKind === "none" ? (
+                  <span className="condition-table__na">无需取值</span>
+                ) : (
+                  <TextField
+                    label={"条件取值 " + (index + 1)}
+                    placeholder={meta?.valueKind === "list" ? "多个取值用逗号分隔" : "取值"}
+                    value={row.value}
+                    onChange={(next) => patchRow(row.id, { value: next })}
+                  />
+                )}
+                <div className="condition-table__ops">
+                  <Button variant="text" size="small" disabled={index === 0} onClick={() => move(index, -1)}>
+                    上移
+                  </Button>
+                  <Button
+                    variant="text"
+                    size="small"
+                    disabled={index === rows.length - 1}
+                    onClick={() => move(index, 1)}
+                  >
+                    下移
+                  </Button>
+                  <Button
+                    variant="text"
+                    theme="danger"
+                    size="small"
+                    onClick={() => onChange(rows.filter((item) => item.id !== row.id))}
+                  >
+                    删除
+                  </Button>
+                </div>
+                <p className="condition-table__detail">{describeCondition(row)}</p>
+              </div>
+            );
+          })}
+        </div>
       )}
 
-      <button type="button" className="secondary-button" onClick={() => onChange([...rows, onAddRow()])}>
+      <Button theme="default" variant="outline" onClick={() => onChange([...rows, onAddRow()])}>
         添加条件
-      </button>
+      </Button>
     </section>
   );
 }

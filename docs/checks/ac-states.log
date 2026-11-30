@@ -1,0 +1,26 @@
+# AC 状态表（机器可读，由 scripts/ac_states.mjs 生成）
+# 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
+
+AC1 | 字段类型数 | 10 | 10 | src/designer/fieldTypes.ts
+AC1 | 截图数 | 10 种字段各 1 张 + 5 张总览 | 15 | docs/screenshots/
+AC1 | 截图清单条目 | 15 | 15 | docs/checks/ac1-screenshots.md
+AC1 | 十条字段测试 | 逐类型断言 | 8 文件 / 143 用例通过 | docs/checks/verification.txt
+
+AC2 | 基准种类 | 3 | 3 (trigger,previous_step,business_date) | docs/checks/ac2-time-rule-matrix.json
+AC2 | 单位种类 | 3 | 3 (workday,work_hour,natural_day) | docs/checks/ac2-time-rule-matrix.json
+AC2 | 偏移方向 | 负/零/正 三档 | 3 (-1,0,1) | docs/checks/ac2-time-rule-matrix.json
+AC2 | 矩阵行数 | >30 | 63 | docs/checks/ac2-time-rule-matrix.json
+AC2 | 样例：触发基准-10 工作日 | 2026-02-16 10:00 | 2026-02-16 10:00 | docs/checks/ac2-time-rule-matrix.md
+AC2 | 样例：触发基准-10 工作小时 | 2026-02-27 09:00 | 2026-02-27 09:00 | docs/checks/ac2-time-rule-matrix.md
+
+AC3 | 快照字节数 | >2000 | 2670 | tests/fixtures/expected_schema.json
+AC3 | 快照属性数 | 10 | 10 | tests/fixtures/expected_schema.json
+AC3 | 快照比对测试 | 全绿 | 143 用例通过 | docs/checks/verification.txt
+
+AC4 | 运算符数量 | 6 | 6 | src/designer/condition.ts
+AC4 | 截图下拉实测项 | 6 | 等于（eq）、不等于（ne）、属于（in）、大于等于（gte）、小于等于（lte）、存在（exists） | docs/checks/ac1-screenshots.md
+AC4 | 第 7 种运算符被拒 | isConditionOperator 返回 false | 由 tests/condition.test.ts 断言 | tests/condition.test.ts
+
+构建 | typecheck | EXIT=0 | EXIT=0 | docs/checks/verification.txt
+构建 | 测试 | EXIT=0 | EXIT=0 | docs/checks/verification.txt
+构建 | 打包 | EXIT=0 | EXIT=0 | docs/checks/verification.txt

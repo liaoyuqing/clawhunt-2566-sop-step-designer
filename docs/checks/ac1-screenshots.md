@@ -6,7 +6,7 @@
 | --- | --- |
 | `docs/screenshots/01-step-properties-panel.png` | 步骤属性面板全貌：名称、岗位、时限、跳过、升级、条件、检查项、关联资产 |
 | `docs/screenshots/02-time-rule-preview.png` | 时限规则与实时预览：活动开始前 10 个工作日 |
-| `docs/screenshots/03-condition-editor.png` | 条件编辑器，运算符下拉实测六项（eq/ne/in/gte/lte/exists）：eq,ne,in,gte,lte,exists |
+| `docs/screenshots/03-condition-editor.png` | 条件编辑器，运算符下拉实测六项（eq/ne/in/gte/lte/exists）：等于（eq）、不等于（ne）、属于（in）、大于等于（gte）、小于等于（lte）、存在（exists） |
 | `docs/screenshots/04-field-text.png` | 字段类型 text（单行文本）在右侧预览中渲染 |
 | `docs/screenshots/05-field-textarea.png` | 字段类型 textarea（多行文本）在右侧预览中渲染 |
 | `docs/screenshots/06-field-number.png` | 字段类型 number（数字）在右侧预览中渲染 |

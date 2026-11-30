@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
+import { Button } from "tdesign-react";
 import type { KnowledgeAsset, ScriptAsset, StepAssets } from "../model/step";
 import { searchKnowledgeDocs, type KnowledgeDoc } from "../mock/knowledgeDocs";
+import { TextAreaField, TextField, textareaOf } from "../ui";
 
 /** 可插入话术正文的变量，来自业务对象与步骤上下文 */
 export const SCRIPT_VARIABLES: ReadonlyArray<{ token: string; label: string }> = [
@@ -41,13 +43,14 @@ export function AssetsPanel({ assets, onChange, onAddScript, onAddKnowledge }: A
       <div className="assets-group">
         <div className="assets-group__header">
           <span>话术</span>
-          <button
-            type="button"
-            className="secondary-button"
+          <Button
+            theme="default"
+            variant="outline"
+            size="small"
             onClick={() => onChange({ ...assets, scripts: [...assets.scripts, onAddScript()] })}
           >
             新增话术
-          </button>
+          </Button>
         </div>
         {assets.scripts.length === 0 ? (
           <p className="panel-empty">还没有话术</p>
@@ -76,10 +79,7 @@ export function AssetsPanel({ assets, onChange, onAddScript, onAddKnowledge }: A
             if (assets.knowledgeDocs.some((item) => item.id === doc.id)) return;
             onChange({
               ...assets,
-              knowledgeDocs: [
-                ...assets.knowledgeDocs,
-                { id: doc.id, title: doc.title, docCode: doc.docCode },
-              ],
+              knowledgeDocs: [...assets.knowledgeDocs, { id: doc.id, title: doc.title, docCode: doc.docCode }],
             });
           }}
           onRemove={(id) =>
@@ -100,20 +100,20 @@ interface ScriptEditorProps {
 }
 
 function ScriptEditor({ script, index, onChange, onRemove }: ScriptEditorProps) {
-  const ref = useRef<HTMLTextAreaElement | null>(null);
+  const hostRef = useRef<HTMLLabelElement | null>(null);
   const [openVars, setOpenVars] = useState(false);
 
   const insert = (token: string) => {
-    const element = ref.current;
+    const element = textareaOf(hostRef.current);
     const caret = element ? (element.selectionStart ?? script.body.length) : script.body.length;
     const result = insertVariable(script.body, token, caret);
     onChange({ ...script, body: result.body });
     setOpenVars(false);
-    // 焦点回到正文并把光标放到插入点之后
     requestAnimationFrame(() => {
-      if (element) {
-        element.focus();
-        element.setSelectionRange(result.caret, result.caret);
+      const next = textareaOf(hostRef.current);
+      if (next) {
+        next.focus();
+        next.setSelectionRange(result.caret, result.caret);
       }
     });
   };
@@ -121,40 +121,38 @@ function ScriptEditor({ script, index, onChange, onRemove }: ScriptEditorProps) 
   return (
     <div className="script-card" data-testid={"script-card-" + index}>
       <div className="script-card__head">
-        <input
-          className="text-input"
-          aria-label={"话术标题 " + (index + 1)}
-          value={script.title}
+        <TextField
+          label={"话术标题 " + (index + 1)}
           placeholder="话术标题"
-          onChange={(event) => onChange({ ...script, title: event.target.value })}
+          value={script.title}
+          onChange={(next) => onChange({ ...script, title: next })}
         />
-        <button type="button" className="link-button link-button--danger" onClick={onRemove}>
+        <Button variant="text" theme="danger" size="small" onClick={onRemove}>
           删除
-        </button>
+        </Button>
       </div>
-      <textarea
-        ref={ref}
-        className="text-input script-card__body"
-        aria-label={"话术正文 " + (index + 1)}
+      <TextAreaField
+        hostRef={hostRef}
+        label={"话术正文 " + (index + 1)}
         rows={3}
-        value={script.body}
         placeholder="正文支持变量占位，例如 {{member.name}}"
-        onChange={(event) => onChange({ ...script, body: event.target.value })}
+        value={script.body}
+        onChange={(next) => onChange({ ...script, body: next })}
       />
       <div className="script-card__tools">
-        <button type="button" className="secondary-button" onClick={() => setOpenVars(!openVars)}>
+        <Button theme="default" variant="outline" size="small" onClick={() => setOpenVars(!openVars)}>
           插入变量
-        </button>
+        </Button>
         <span className="field-row__hint">变量在发送时按会员与业务对象真实值替换</span>
       </div>
       {openVars ? (
         <ul className="var-list">
           {SCRIPT_VARIABLES.map((item) => (
             <li key={item.token}>
-              <button type="button" className="var-list__item" onClick={() => insert(item.token)}>
+              <Button variant="text" size="small" className="var-list__item" onClick={() => insert(item.token)}>
                 <span className="var-list__token">{item.token}</span>
                 <span className="var-list__label">{item.label}</span>
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -197,18 +195,17 @@ export function KnowledgeDocSelector({ selected, onSelect, onRemove, onAddBlank 
   return (
     <div className="doc-selector">
       <div className="doc-selector__search">
-        <input
-          className="text-input"
-          aria-label="搜索知识文档"
+        <TextField
+          label="搜索知识文档"
           placeholder="按标题或文档编号搜索，例如 KB-EVT"
           value={keyword}
-          onChange={(event) => {
-            void runSearch(event.target.value);
+          onChange={(next) => {
+            void runSearch(next);
           }}
         />
-        <button type="button" className="link-button" onClick={onAddBlank}>
+        <Button variant="text" size="small" onClick={onAddBlank}>
           手工填写编号
-        </button>
+        </Button>
       </div>
       {loading ? <p className="panel-empty">搜索中…</p> : null}
       {empty ? <p className="panel-empty">没有匹配的知识文档</p> : null}
@@ -216,10 +213,10 @@ export function KnowledgeDocSelector({ selected, onSelect, onRemove, onAddBlank 
         <ul className="doc-selector__results" data-testid="doc-results">
           {results.map((doc) => (
             <li key={doc.id}>
-              <button type="button" className="doc-selector__result" onClick={() => onSelect(doc)}>
+              <Button variant="text" size="small" className="doc-selector__result" onClick={() => onSelect(doc)}>
                 <span>{doc.title}</span>
                 <span className="picker__code">{doc.docCode}</span>
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -231,9 +228,9 @@ export function KnowledgeDocSelector({ selected, onSelect, onRemove, onAddBlank 
               <span>
                 {doc.title} <span className="picker__code">{doc.docCode}</span>
               </span>
-              <button type="button" className="link-button link-button--danger" onClick={() => onRemove(doc.id)}>
+              <Button variant="text" theme="danger" size="small" onClick={() => onRemove(doc.id)}>
                 移除
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

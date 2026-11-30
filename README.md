@@ -2,7 +2,7 @@
 
 会员空间平台 · SOP 引擎与工作台（S3-SOP-025，工单 2566）。本仓库交付模板编辑器里的两块界面：**步骤属性面板**与**输出表单设计器**，附带 mock 接口桩、Playwright 截图取证与 Vitest 单元测试。
 
-工程为纯前端：React 18 + TypeScript 5 + Vite 6，不依赖后端；页面上的岗位字典、知识文档、S3-SOP-022 渲染器全部由 `src/mock/` 与 `src/mock/formRenderer.tsx` 提供桩实现，对接点写在第四节。演示数据全部虚构，不含任何真实个人或企业信息。
+工程为纯前端：React 18 + TypeScript 5 + Vite 6 + **TDesign React 1.19**，不依赖后端；页面上的岗位字典、知识文档、S3-SOP-022 渲染器全部由 `src/mock/` 与 `src/mock/formRenderer.tsx` 提供桩实现，对接点写在第四节。演示数据全部虚构，不含任何真实个人或企业信息。
 
 ## 1. 运行与测试
 
@@ -55,7 +55,14 @@ src/
     knowledgeDocs.ts          知识文档搜索接口桩
     formRenderer.tsx          S3-SOP-022 渲染器桩（FormRenderer / FieldPreview）
   model/step.ts               步骤属性模型、校验与提交前归一化
-tests/                       7 个测试文件，128 条用例（含 1 条导出 AC2 实测矩阵）
+  ui/
+    index.ts                  控件层出口
+    a11y.ts                   包装节点的无障碍约定（role=group / aria-label）
+    FieldRow.tsx              表单行排版（标签、提示、测试钩子）
+    Icon.tsx                  TDesign 图标登记表
+    controls/                 十个控件薄封装：Text / TextArea / Number / Date / Rate /
+                              Select / Switch / Radio / Check / Upload
+tests/                       8 个测试文件，143 条用例（含 1 条导出 AC2 实测矩阵）
 docs/screenshots/            15 张 AC1 取证截图
 docs/checks/                 AC1 截图清单、AC2 实测矩阵、verification.txt 与工具链版本
 scripts/capture_screenshots.py  Playwright 取证脚本
@@ -114,6 +121,28 @@ scripts/capture_screenshots.py  Playwright 取证脚本
 
 `CONDITION_OPERATORS` 是唯一枚举：`eq`、`ne`、`in`、`gte`、`lte`、`exists`。下拉选项由它生成，`isConditionOperator` 用它判定，`validateConditionRow` 对非枚举值直接返回「运算符不在允许的六种之内」，界面上的 `onChange` 也先过滤再写入。`exists` 不取值；`in` 支持中英文逗号分隔的多值；`gte`/`lte` 只接受数值或 `YYYY-MM-DD` 形式的日期。
 
+### 3.6 控件一律使用 TDesign，薄封装只负责契约
+
+界面控件全部是 TDesign React 组件，没有自写控件：`Input`、`Textarea`、`InputNumber`、`DatePicker`、`Rate`、`Select`、`Radio.Group`、`Checkbox.Group`、`Switch`、`Upload`、`Button`、`Icon`。十个控件分别对应 `src/ui/controls/` 下的十个文件，八个面板组件只调用这一层，不直接操作 DOM，也不写控件样式（`src/styles.css` 只剩下布局与容器规则，颜色一律取 TDesign 的设计变量）。
+
+| 面板 | 用到的 TDesign 组件 |
+| --- | --- |
+| `StepPropertiesPanel` | `Input`（步骤名称）、`Select`（执行岗位，可搜索可清空）、`Switch`（可跳过）、`Radio.Group`（升级方式） |
+| `TimeRuleEditor` | `Radio.Group`（基准、单位）、`InputNumber` + `Button`（偏移量步进）、`Select`（业务日期字段） |
+| `ConditionEditor` | `Input`（字段路径、取值）、`Select`（运算符）、`Button`（增删、上移下移） |
+| `ChecklistEditor` | `Input`、`Switch`、`Button` |
+| `AssetsPanel` | `Input`、`Textarea`、`Button` |
+| `FieldEditor` | `Input`、`Radio.Group`（选项来源）、`InputNumber`（条数上限）、`Switch`（必填）、`Button` |
+| `OutputFormDesigner` | `Button`（十个字段按钮、字段列表、移动与删除）、`Icon` |
+| `BusinessDatePicker` | `Select` |
+| `formRenderer`（S3-SOP-022 桩） | 上表全部控件各一处，覆盖十种字段的预览 |
+
+**薄封装的范围与理由。** 十个封装都只做三件事：把回调名改成本项目的 `onChange(value)` 形态、把标签放在外层、把测试钩子放在包装节点上。没有一处重写控件外观或交互，替换 TDesign 版本只需要改这一层。
+
+例外只有一处，且是渲染层的取舍而不是换控件：**`Switch` 的可访问状态没法只靠 DOM 属性表达**。TDesign 1.19 的 `Switch` 根节点是 `button[role="switch"]`，不接收 `aria-label`，切换后只加类名 `t-is-checked`、不写 `aria-checked`，jsdom 里也没有可读的 "on"/"off" 文本。因此 `src/ui/controls/SwitchField.tsx` 在 `Switch` 外面包一层 `span`，把 `data-switch-label` / `data-switch-value="on|off"` 挂在包装节点上供测试与自动化读取，`Switch` 本身照常渲染与交互。测试断言的是这层包装节点的状态属性，点击的仍是 `Switch` 内部的 `.t-switch`，没有为换控件删掉任何断言。替换位置：`src/ui/controls/SwitchField.tsx`（TDesign 若在后续版本补上 `aria-checked`，删掉 `data-switch-value` 即可，调用方无需改动）。
+
+其余控件不需要这种例外：`Input` / `Textarea` 的 `aria-label` 与 `data-testid` 会落到内部输入元素，`InputNumber` / `Select` / `DatePicker` 通过 `inputProps` 透传，可访问名由外层 `label` 元素承载，测试用 `getByLabelText` 命中该 `label`、用 `getByTestId` 命中包装节点，`DatePicker` 的面板在 jsdom 下不展开，所以 AC 不依赖「在测试里点出日期」。
+
 ## 4. 接口桩与对接点
 
 本单依赖的工单尚未交付，下列接口全部以桩实现，真实对接时替换对应文件即可，调用方无需改动：
@@ -133,12 +162,15 @@ scripts/capture_screenshots.py  Playwright 取证脚本
 | AC | 落法 | 证据 |
 | --- | --- | --- |
 | 1. 十种字段都能添加并在预览中渲染（截图） | 添加面板由 `FIELD_TYPES` 生成十个按钮，右侧预览用 `FormRenderer` 遍历 schema 渲染 | `docs/screenshots/04-field-*.png` 至 `13-field-*.png` 逐字段一张，`14-designer-all-ten.png` 十种同时存在，清单见 `docs/checks/ac1-screenshots.md` |
-| 2. 时限预览文字在三种基准下都正确（单元测试） | `buildPreview` 同源产出文字与到期时刻；工作日 / 工作小时默认跳周末 | `tests/timeRule.test.ts`（34 例）、`tests/calendar.test.ts`（19 例），实测矩阵 `docs/checks/ac2-time-rule-matrix.md` 共 63 行 |
-| 3. 生成的 output_schema 与期望 JSON 快照一致（测试） | 十种字段各一个实例生成 schema，与仓库内 `tests/fixtures/expected_schema.json` 逐字节比对 | `tests/outputSchema.test.ts`（16 例） |
-| 4. 条件编辑器只能选择六种运算符（单元测试） | 枚举闭集 + 下拉由此生成 + 校验拒绝第七种 | `tests/condition.test.ts`（25 例），含 `gt`/`lt`/`contains`/`not_in`/`like`/`EQ`/空串七种反向用例 |
+| 2. 时限预览文字在三种基准下都正确（单元测试） | `buildPreview` 同源产出文字与到期时刻；工作日 / 工作小时默认跳周末 | `tests/timeRule.test.ts`（34 例）、`tests/calendar.test.ts`（19 例）、`tests/stepPanel.test.tsx` 逐字断言三种基准的预览文字，实测矩阵 `docs/checks/ac2-time-rule-matrix.md` 共 63 行 |
+| 3. 生成的 output_schema 与期望 JSON 快照一致（测试） | 十种字段各一个实例生成 schema，与仓库内 `tests/fixtures/expected_schema.json` 逐字节比对 | `tests/outputSchema.test.ts`（16 例）、`tests/schemaCompat.test.ts` |
+| 4. 条件编辑器只能选择六种运算符（单元测试） | 枚举闭集 + 下拉由此生成 + 校验拒绝第七种 | `tests/condition.test.ts`（25 例），含 `gt`/`lt`/`contains`/`not_in`/`like`/`EQ`/空串七种反向用例；`tests/stepPanel.test.tsx` 展开真实下拉读出恰好六项，并断言塞入第七种不会写入 |
+
+测试共 **8 个文件 143 条用例**，全部通过：`calendar` 19 / `timeRule` 34 / `condition` 25 / `outputSchema` 16 / `designer` 17 / `stepPanel` 16 / `schemaCompat` 15 / `matrix` 1。
 
 ## 6. 已知边界
 
+* 引的是 TDesign 全量组件与样式，构建产物因此偏大（js 665.70 kB / gzip 193.92 kB，css 252.33 kB / gzip 27.45 kB）；真实接入时可改为按需加载，本单为保证控件行为一致没有做 tree-shaking 优化。
 * 只做前端与 mock，不落库、不鉴权；`output_schema` 只是生成与结构校验，不做完整 JSON Schema 校验。
 * `formRenderer.tsx` 是 S3-SOP-022 的桩，控件样式与交互尽量贴近真实渲染器，但不保证 1:1；真实渲染器交付后以替换文件为准。
 * 节假日集合与调休表按 `CalendarOptions` 传入，本仓库不带任何真实节假日数据，测试统一使用虚构日期。

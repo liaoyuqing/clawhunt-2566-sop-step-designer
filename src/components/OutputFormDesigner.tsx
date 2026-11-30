@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Button } from "tdesign-react";
 import { FIELD_TYPES, defaultOptionsFor, fieldTypeOf, type FieldTypeId } from "../designer/fieldTypes";
 import { buildOutputSchema, serializeSchema, type FormField } from "../schema/outputSchema";
 import { FormRenderer } from "../mock/formRenderer";
@@ -91,9 +92,10 @@ export function OutputFormDesigner({ fields, onChange }: OutputFormDesignerProps
         <p className="designer__hint">共 {FIELD_TYPES.length} 种字段类型</p>
         <div className="palette-grid" data-testid="field-palette">
           {FIELD_TYPES.map((item) => (
-            <button
+            <Button
               key={item.id}
-              type="button"
+              theme="default"
+              variant="outline"
               className="palette-item"
               data-field-type={item.id}
               title={item.description}
@@ -101,7 +103,7 @@ export function OutputFormDesigner({ fields, onChange }: OutputFormDesignerProps
             >
               <span className="palette-item__name">{item.label}</span>
               <span className="palette-item__code">{item.id}</span>
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -116,25 +118,26 @@ export function OutputFormDesigner({ fields, onChange }: OutputFormDesignerProps
                 className={"field-list__item" + (field.id === selected?.id ? " field-list__item--active" : "")}
                 data-field-id={field.id}
               >
-                <button type="button" className="field-list__main" onClick={() => setSelectedId(field.id)}>
+                <Button variant="text" className="field-list__main" onClick={() => setSelectedId(field.id)}>
                   <span className="field-list__label">{displayLabel(field)}</span>
                   <span className="field-list__code">{fieldTypeOf(field.type)?.label}</span>
                   {field.required ? <span className="field-list__required">必填</span> : null}
-                </button>
-                <button type="button" className="link-button" onClick={() => moveField(index, -1)} disabled={index === 0}>
+                </Button>
+                <Button variant="text" size="small" aria-label={"上移字段 " + (index + 1)} disabled={index === 0} onClick={() => moveField(index, -1)}>
                   ↑
-                </button>
-                <button
-                  type="button"
-                  className="link-button"
-                  onClick={() => moveField(index, 1)}
+                </Button>
+                <Button
+                  variant="text"
+                  size="small"
+                  aria-label={"下移字段 " + (index + 1)}
                   disabled={index === fields.length - 1}
+                  onClick={() => moveField(index, 1)}
                 >
                   ↓
-                </button>
-                <button type="button" className="link-button link-button--danger" onClick={() => removeField(field.id)}>
+                </Button>
+                <Button variant="text" theme="danger" size="small" onClick={() => removeField(field.id)}>
                   删除
-                </button>
+                </Button>
               </li>
             ))}
           </ul>
@@ -149,15 +152,15 @@ export function OutputFormDesigner({ fields, onChange }: OutputFormDesignerProps
           <p className="panel-empty">选择左侧字段后进行设置</p>
         )}
         <div className="schema-box">
-          <button
-            type="button"
-            className="secondary-button"
+          <Button
+            theme="default"
+            variant="outline"
             disabled={blocked}
             title={blocked ? blockReason : ""}
             onClick={() => setShowSchema(!showSchema)}
           >
             {showSchema ? "收起 output_schema" : "查看 output_schema"}
-          </button>
+          </Button>
           {blocked ? (
             <p className="schema-box__blocked" data-testid="save-blocked">
               保存被拦截：{blockReason}

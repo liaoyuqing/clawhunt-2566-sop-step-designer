@@ -8,35 +8,151 @@ TSC_EXIT=0
 
 ## npx vitest run
 
- RUN  v2.1.9 E:/ch2566
+ RUN  v2.1.9 C:/tmp/v2566b
 
- ✓ tests/calendar.test.ts (19 tests) 37ms
- ✓ tests/condition.test.ts (25 tests) 72ms
- ✓ tests/schemaCompat.test.ts (15 tests) 53ms
- ✓ tests/outputSchema.test.ts (16 tests) 75ms
- ✓ tests/matrix.test.ts (1 test) 77ms
- ✓ tests/timeRule.test.ts (34 tests) 107ms
- ✓ tests/stepPanel.test.tsx (16 tests) 1045ms
-   ✓ 步骤属性面板 > 条件编辑器新增行后运算符下拉只有六个选项 322ms
- ✓ tests/designer.test.tsx (17 tests) 1361ms
-   ✓ AC1 十种字段都能添加并在预览中渲染 > 字段面板列出 10 种字段类型 387ms
+ ✓ tests/calendar.test.ts (19 tests) 14ms
+ ✓ tests/matrix.test.ts (1 test) 10ms
+ ✓ tests/condition.test.ts (25 tests) 20ms
+ ✓ tests/timeRule.test.ts (34 tests) 16ms
+ ✓ tests/schemaCompat.test.ts (15 tests) 14ms
+ ✓ tests/outputSchema.test.ts (16 tests) 12ms
+node.exe : stderr | tests/stepPanel.test.tsx > 步骤属性面板 > 条件编辑器新增行后运算符下拉只有六个选项
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | tests/...新增行后运算符下拉只有六个选项:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Warning: An update to Popup inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link
+/wrap-tests-with-act
+    at C:\tmp\v2566b\node_modules\tdesign-react\lib\popup\Popup.js:90:45
+    at div
+    at C:\tmp\v2566b\node_modules\tdesign-react\lib\select-input\SelectInput.js:189:49
+    at div
+    at __vite_ssr_import_7__.default.Option (C:\tmp\v2566b\node_modules\tdesign-react\lib\select\base\Select.js:215:45)
+    at div
+    at div
+    at div
+    at section
+    at ConditionEditor (C:\tmp\v2566b\src\components\ConditionEditor.tsx:9:28)
+    at div
+    at StepPropertiesPanel (C:\tmp\v2566b\src\components\StepPropertiesPanel.tsx:22:3)
+    at PanelHarness (C:\tmp\v2566b\tests\stepPanel.test.tsx:17:25)
+Warning: An update to Popup inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link
+/wrap-tests-with-act
+    at C:\tmp\v2566b\node_modules\tdesign-react\lib\popup\Popup.js:90:45
+    at div
+    at C:\tmp\v2566b\node_modules\tdesign-react\lib\select-input\SelectInput.js:189:49
+    at div
+    at __vite_ssr_import_7__.default.Option (C:\tmp\v2566b\node_modules\tdesign-react\lib\select\base\Select.js:215:45)
+    at div
+    at div
+    at div
+    at section
+    at ConditionEditor (C:\tmp\v2566b\src\components\ConditionEditor.tsx:9:28)
+    at div
+    at StepPropertiesPanel (C:\tmp\v2566b\src\components\StepPropertiesPanel.tsx:22:3)
+    at PanelHarness (C:\tmp\v2566b\tests\stepPanel.test.tsx:17:25)
+
+stderr | tests/stepPanel.test.tsx > 步骤属性面板 > 条件编辑器不允许写入手工塞入的非法运算符
+Warning: An update to Popup inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link
+/wrap-tests-with-act
+    at C:\tmp\v2566b\node_modules\tdesign-react\lib\popup\Popup.js:90:45
+    at div
+    at C:\tmp\v2566b\node_modules\tdesign-react\lib\select-input\SelectInput.js:189:49
+    at div
+    at __vite_ssr_import_7__.default.Option (C:\tmp\v2566b\node_modules\tdesign-react\lib\select\base\Select.js:215:45)
+    at div
+    at div
+    at div
+    at section
+    at ConditionEditor (C:\tmp\v2566b\src\components\ConditionEditor.tsx:9:28)
+    at div
+    at StepPropertiesPanel (C:\tmp\v2566b\src\components\StepPropertiesPanel.tsx:22:3)
+    at PanelHarness (C:\tmp\v2566b\tests\stepPanel.test.tsx:17:25)
+Warning: An update to Popup inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link
+/wrap-tests-with-act
+    at C:\tmp\v2566b\node_modules\tdesign-react\lib\popup\Popup.js:90:45
+    at div
+    at C:\tmp\v2566b\node_modules\tdesign-react\lib\select-input\SelectInput.js:189:49
+    at div
+    at __vite_ssr_import_7__.default.Option (C:\tmp\v2566b\node_modules\tdesign-react\lib\select\base\Select.js:215:45)
+    at div
+    at div
+    at div
+    at section
+    at ConditionEditor (C:\tmp\v2566b\src\components\ConditionEditor.tsx:9:28)
+    at div
+    at StepPropertiesPanel (C:\tmp\v2566b\src\components\StepPropertiesPanel.tsx:22:3)
+    at PanelHarness (C:\tmp\v2566b\tests\stepPanel.test.tsx:17:25)
+
+ ✓ tests/stepPanel.test.tsx (16 tests) 870ms
+ ✓ tests/designer.test.tsx (17 tests) 1039ms
 
  Test Files  8 passed (8)
       Tests  143 passed (143)
-   Start at  21:58:01
-   Duration  15.17s (transform 2.53s, setup 5.96s, collect 3.81s, tests 2.83s, environment 33.25s, prepare 3.05s)
+   Start at  19:22:54
+   Duration  26.39s (transform 8.92s, setup 1.83s, collect 44.46s, tests 1.99s, environment 4.97s, prepare 853ms)
 TEST_EXIT=0
 
 ## npx vite build
 vite v6.4.6 building for production...
 transforming...
-✓ 46 modules transformed.
+✓ 6064 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                   0.45 kB │ gzip:  0.35 kB
-dist/assets/index-BxCDbE7B.css   30.52 kB │ gzip:  5.65 kB
-dist/assets/index-Bi3Vf34M.js   192.92 kB │ gzip: 60.34 kB
-✓ built in 998ms
+dist/index.html                   0.45 kB │ gzip:   0.36 kB
+dist/assets/index-BYBzxlOO.css  260.18 kB │ gzip:  28.41 kB
+dist/assets/index-CT596yJc.js   681.83 kB │ gzip: 198.58 kB
+node.exe : 
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-m
+anualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 37.69s
 BUILD_EXIT=0
 
 ## node scripts/ac_states.mjs

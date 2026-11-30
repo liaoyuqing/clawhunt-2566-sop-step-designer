@@ -1,6 +1,7 @@
 // 生成 docs/checks/ac-states.log：机器可读的逐条 AC 状态表。
 // 每个值都从真实产物读取（测试日志、矩阵 JSON、快照文件、截图目录），不手写。
 import { readFileSync, readdirSync, writeFileSync, statSync } from "node:fs";
+// 说明：本脚本只读产物、不写死数值；Windows 控制台代码页会影响回显，但文件一律 UTF-8。
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -44,7 +45,7 @@ const lines = [
   ["AC3", "快照比对测试", "全绿", `${testCount} 用例通过`, "docs/checks/verification.txt"].join(" | "),
   "",
   ["AC4", "运算符数量", "6", String((read("src/designer/condition.ts").match(/\{ value: "/g) || []).length), "src/designer/condition.ts"].join(" | "),
-  ["AC4", "截图下拉实测项", "6", (shotList.match(/实测六项：([a-z,]+)/) || [])[1] ?? "未记录", "docs/checks/ac1-screenshots.md"].join(" | "),
+  ["AC4", "截图下拉实测项", "6", ((shotList.match(/实测六项（[^）]*）：([^|\n]*)/) || [])[1] ?? "未记录").trim(), "docs/checks/ac1-screenshots.md"].join(" | "),
   ["AC4", "第 7 种运算符被拒", "isConditionOperator 返回 false", "由 tests/condition.test.ts 断言", "tests/condition.test.ts"].join(" | "),
   "",
   ["构建", "typecheck", "EXIT=0", (verification.match(/TSC_EXIT=(\d+)/) || [])[1] === "0" ? "EXIT=0" : "非 0", "docs/checks/verification.txt"].join(" | "),
